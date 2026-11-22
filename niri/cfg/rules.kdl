@@ -159,10 +159,16 @@ window-rule {
 window-rule {
   match app-id="discord"
   match app-id="vesktop"
+
+  open-on-output "DP-3"
+  default-column-width { proportion 0.66; }
+}
+
+window-rule {
   match app-id="org.telegram.desktop"
 
   open-on-output "DP-3"
-  default-column-width { proportion 0.5; }
+  default-column-width { proportion 0.34; }
 }
 
 // ────────────── Windows appearance ──────────────
