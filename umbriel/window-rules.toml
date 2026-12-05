@@ -1,0 +1,110 @@
+# niri/cfg/rules.kdl. Umbriel's match fields within a rule are AND;
+# Niri's repeated matches are OR, hence the separate title/app-id rules.
+[[window_rule]]
+match.app_id = "^(zen|firefox|brave|chromium|TuxGuitar|libreoffice-(writer|calc|impress|draw|base)|ONLYOFFICE|steam|brave-www[.]youtube[.]com__-Default)$"
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "^(spotify|Happ|nwg-look|dev[.]noctalia[.]Noctalia)$"
+default_floating = true
+default_floating_size = { width = 0.6 }
+default_floating_size_px = { height = 800 }
+
+[[window_rule]]
+match.title = "^(Open|btop)$"
+default_floating = true
+default_floating_size = { width = 0.6 }
+default_floating_size_px = { height = 800 }
+
+# Tiling utilities and Google web apps: Umbriel cannot cap tiled height at
+# 800 px as Niri's max-height/default-window-height do.
+[[window_rule]]
+match.app_id = "^(luciole|Thunar|dolphin|nemo|heroic|localsend|org[.]manjaro[.]pamac[.]manager|com[.]shellyorg[.]shelly|chrome-(translate[.]google[.]com__|photos[.]google[.]com__|keep[.]google[.]com__)-Default)$"
+default_scrolling_extent = 0.6
+
+[[window_rule]]
+match.app_id = "^chrome-calendar[.]google[.]com__(calendar_u_0_r_tasks)?-Default$"
+default_scrolling_extent_px = 1240
+
+[[window_rule]]
+match.app_id = "^(com[.]gabm[.]satty|org[.]gnome[.]Loupe)$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^mpv$"
+default_floating = true
+default_floating_size = { width = 0.62 }
+default_floating_size_px = { height = 650 }
+
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]Calculator$"
+default_floating = true
+default_floating_size_px = { width = 705, height = 620 }
+
+[[window_rule]]
+match.title = "^TMUX$"
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^notificationtoasts_[0-9]+_desktop$"
+default_maximize = false
+default_floating = true
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_focused = false
+
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]Decibels$"
+default_floating = true
+default_floating_size_px = { width = 675, height = 430 }
+
+[[window_rule]]
+match.app_id = "^AmneziaVPN$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^karing$"
+default_floating = true
+default_floating_size_px = { width = 740, height = 700 }
+
+[[window_rule]]
+match.title = "^Web App Creator$"
+default_floating = true
+default_floating_size_px = { width = 647, height = 700 }
+
+[[window_rule]]
+match.title = "^Config Manager$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^Picture-in-Picture$"
+default_floating = true
+default_floating_size = { width = 0.4 }
+default_floating_size_px = { height = 400 }
+
+[[window_rule]]
+match.app_id = "^(discord|vesktop)$"
+default_output = "DP-3"
+default_scrolling_extent = 0.66
+
+[[window_rule]]
+match.app_id = "^org[.]telegram[.]desktop$"
+default_output = "DP-3"
+default_scrolling_extent = 0.34
+
+# Niri's layer-rule place-within-backdrop has no Umbriel counterpart.
+# Noctalia's wallpaper/backdrop remains on its own layer.
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Per-application title bar overrides. Run `umbriel windows --json` for app IDs.
+[[window_rule]]
+match.app_id = [ "^kitty$", "^org[.]telegram[.]desktop$" ]
+title_bar = "off"
+
+[[window_rule]]
+match.title = [ "^Config Manager$" ]
+title_bar = "on"

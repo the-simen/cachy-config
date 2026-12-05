@@ -1,0 +1,32 @@
+# niri/cfg/animations.kdl. Umbriel has no separate horizontal-view spring,
+# config-notification animation or screenshot UI animation.
+[animation]
+duration_ms = 320
+curve = "0.22,1.0,0.36,1.0"
+
+[animation.windows_in]
+duration_ms = 320
+style = "fade"
+
+[animation.windows_out]
+duration_ms = 150
+curve = "0.25,0.46,0.45,0.94"
+style = "fade"
+
+[animation.windows_move]
+curve = "spring:0.93,560"
+
+[animation.windows_resize]
+curve = "spring:0.92,540"
+
+[animation.workspaces]
+duration_ms = 340
+curve = "0.22,1.0,0.36,1.0"
+
+[animation.overview]
+curve = "spring:0.94,600"
+workspace_curve = "spring:0.95,600"
+
+# Niri disables overview hot corners.
+[hot_corners.top_left]
+enabled = false

@@ -8,18 +8,39 @@ accent_primary = "#a9b665FF"
 accent_secondary = "#e78a4eFF"
 warning = "#89b482FF"
 error = "#ea6962FF"
-insert_hint = "#89b48280"
+insert_hint = "#a9b66580"
 backdrop = "#3c3836FF"
+shadow = "#a9b66510"
 
 [colors.border]
 focused = "#a9b665FF"
-unfocused = "#3c3836FF"
+unfocused = "#32302fFF"
 outer = "#32302fFF"
 
 [colors.overview]
 background_tint = "#32302f88"
 badge = "#a9b665FF"
 workspace_background = "#32302fFF"
+
+[colors.tab_bar]
+active = "#a9b665FF"
+active_unfocused = "#55583fFF"
+urgent = "#ea6962FF"
+
+[colors.title_bar]
+background = "#3c3836FF"
+background_unfocused = "#32302fFF"
+text = "#ddc7a1FF"
+text_unfocused = "#d4be98FF"
+close = "#ea6962FF"
+close_glyph = "#32302fFF"
+close_glyph_hover = "#32302fFF"
+maximize = "#a9b665FF"
+maximize_glyph = "#32302fFF"
+maximize_glyph_hover = "#32302fFF"
+minimize = "#e78a4eFF"
+minimize_glyph = "#32302fFF"
+minimize_glyph_hover = "#32302fFF"
 
 [[window_rule]]
 match.is_scratchpad = true

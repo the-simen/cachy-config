@@ -1,0 +1,33 @@
+# Startup and environment, corresponding to niri/cfg/autostart*.kdl and misc.kdl.
+[general]
+autostart = [
+  "systemctl --user start noctalia.service",
+  "systemctl --user start device-sounds.service",
+  "$HOME/.config/scripts/systemd_autostart.sh",
+  "fish -c 'wait-noctalia noctalia msg caffeine-enable 10'",
+  "fish -c 'wait-noctalia tg-ws-proxy 10'",
+  "fish -c 'wait-noctalia steam -silent 10'",
+  "fish -c 'wait-noctalia karing 10'",
+  "fish -c 'wait-noctalia Telegram 10'",
+  "fish -c 'wait-noctalia vesktop 10'",
+  "fish -c 'wait-noctalia openrgb -p main 10'",
+  "$HOME/.config/scripts/copy-notify.sh",
+]
+xwayland = true
+show_cheatsheet = false
+focus_on_activate = true
+honor_restored_maximize = false
+
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_QPA_PLATFORMTHEME = "kvantum"
+QT_STYLE_OVERRIDE = "kvantum"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+XCURSOR_THEME = "sweet-cursors"
+XCURSOR_SIZE = "24"
+# XDG_CURRENT_DESKTOP and XDG_SESSION_TYPE are owned by Umbriel.
+
+[workspaces]
+back_and_forth = false
+empty_above = false

@@ -1,0 +1,33 @@
+# niri/cfg/input.kdl. scripts/change_layout.sh edits keyboard.options here.
+[input]
+middle_click_paste = true
+window_drag_toggle = "none"
+
+[input.keyboard]
+layout = "us,ru"
+variant = ""
+options = "ctrl:swapcaps,grp:lctrl_toggle"
+repeat_rate = 30
+repeat_delay = 250
+track_layout = "global"
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+disable_while_typing = true
+
+[input.mouse]
+sensitivity = -0.2
+accel_profile = "flat"
+
+[input.cursor]
+theme = "Dracula-cursors"
+size = 24
+hardware_cursor = true
+follows_focus = false
+hide_when_typing = true
+hide_timeout_ms = 0
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.1

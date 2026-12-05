@@ -1306,7 +1306,7 @@ source = "community"
 wallpaper_scheme = "soft"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "qt", "umbriel" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
     community_ids = [ "prismlauncher" ]
     enable_builtin_templates = true
     enable_community_templates = true
@@ -1333,6 +1333,18 @@ wallpaper_scheme = "soft"
         output_path_dynamic = ""
         post_action = ""
         post_hook = ""
+        pre_hook = ""
+
+        [theme.templates.user.umbriel_palette]
+        compare_to = ""
+        enabled = true
+        hook_async = true
+        index = 0
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/umbriel-niri-palette.toml"
+        output_path = [ "$XDG_CONFIG_HOME/umbriel/noctalia.toml" ]
+        output_path_dynamic = ""
+        post_action = ""
+        post_hook = "bash /usr/share/noctalia/assets/templates/umbriel/apply.sh"
         pre_hook = ""
 
         [theme.templates.user.superfile_palette]

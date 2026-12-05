@@ -111,6 +111,24 @@ rule in `niri/cfg/rules.kdl` + `hypr/hyprland/rules.lua`).
   `niri/applications/` (`terminal.sh`, `browser.sh`, `files.sh`,
   `music.sh`, `tmux.sh`). Machine-local overrides go to
   `niri/overrides/` — it is git-ignored on purpose.
+- `umbriel/` — Umbriel equivalent of the current Niri setup:
+  `config.toml` only includes `session.toml`, `outputs.toml`,
+  `appearance.toml`, `input.toml`, `keybinds.toml`, `layout.toml`,
+  `appearance-rules.toml`, `window-rules.toml`, `animations.toml`, plus
+  optional game mode and Noctalia palette. App-specific title-bar
+  exceptions belong in `window-rules.toml`; keyboard options are in
+  `input.toml`.
+  `scripts/change_layout.sh` and `scripts/gamemode.sh` detect the current
+  compositor. Check edits with `umbriel config validate`; a running Umbriel
+  session reloads valid changes automatically.
+  Noctalia renders `umbriel/noctalia.toml` from the tracked
+  `noctalia/templates/umbriel-niri-palette.toml` (its built-in Umbriel template
+  is disabled to prevent competing writers). On a fresh clone, run
+  `scripts/ensure-noctalia-palettes.sh` before starting Umbriel.
+  Niri-only shader presets, tiled-window maximum height, backdrop placement,
+  and `center-visible-columns` have no exact Umbriel counterpart. Umbriel
+  uses live (non-Xray) blur for Noctalia layers; a transparency threshold
+  and a dock exception avoid a blurred strip when the dock is hidden.
 - `noctalia/` — Noctalia config (`config.toml`, `config.toml.full`),
   custom theming templates (`templates/`, `templates.toml`,
   `user-templates.toml`), including a custom Telegram theme

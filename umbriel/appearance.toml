@@ -1,0 +1,45 @@
+# Colors come from Noctalia's generated noctalia.toml.
+[appearance]
+prefer_no_csd = true
+border_width = 2
+outer_border_width = 0
+corner_radius = 13
+
+[appearance.blur]
+optimized = true
+passes = 3
+radius = 3
+noise = 0.05
+brightness = 0.9
+contrast = 0.9
+saturation = 2.0
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 0
+offset_y = 0
+
+# "on" respects apps with their own header instead of drawing a second one.
+[appearance.title_bar]
+mode = "on"
+height = 24
+font = "Hasklug Nerd Font 9"
+title_align = "center"
+button_position = "right"
+buttons = ["minimize", "maximize", "close"]
+button_size = 14
+button_gap = 6
+button_padding = 5
+button_corner_radius = 4
+button_glyph = "hover"
+button_glyph_size = 7
+button_glyph_stroke = 1.0
+button_background = true
+
+[appearance.tab_bar]
+style = "indicator"
+position = "left"
+height = 4
+gap = 4
+hide_when_single = true

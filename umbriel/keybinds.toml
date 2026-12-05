@@ -1,0 +1,130 @@
+# niri/cfg/keybinds.kdl: identical chords, Umbriel's current action syntax.
+[keybinds]
+"Mod+Ctrl+Shift+L" = "spawn $HOME/.config/scripts/change_layout.sh"
+"Mod+Return" = { action = "spawn $HOME/.config/niri/applications/terminal.sh", repeat = false }
+"Mod+Alt+Return" = { action = "spawn $HOME/.config/niri/applications/tmux.sh", repeat = false }
+"Mod+B" = { action = "spawn $HOME/.config/niri/applications/browser.sh", repeat = false }
+"Mod+Shift+B" = { action = "spawn $HOME/.config/niri/applications/browser.sh --private-window", repeat = false }
+"Mod+E" = { action = "spawn $HOME/.config/niri/applications/files.sh", repeat = false }
+"Mod+M" = { action = "spawn $HOME/.config/niri/applications/music.sh", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Ctrl+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Ctrl+Return" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+
+# Noctalia screenshots and media (same commands as Niri).
+"Ctrl+Shift+1" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Shift+2" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+Shift+3" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Window movement and focus.
+"Mod+Alt+H" = "window-consume-or-expel-left"
+"Mod+Alt+L" = "window-consume-or-expel-right"
+"Mod+Alt+Left" = "window-consume-or-expel-left"
+"Mod+Alt+Right" = "window-consume-or-expel-right"
+"Mod+Q" = { action = "window-close", repeat = false }
+
+"Mod+Left" = "window-focus-left"
+"Mod+H" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+L" = "window-focus-right"
+"Mod+Alt+Up" = "window-focus-up"
+"Mod+Alt+K" = "window-focus-up"
+"Mod+Alt+Down" = "window-focus-down"
+"Mod+Alt+J" = "window-focus-down"
+
+"Mod+Up" = "workspace-previous"
+"Mod+K" = "workspace-previous"
+"Mod+Down" = "workspace-next"
+"Mod+J" = "workspace-next"
+
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+K" = "column-move-to-workspace-previous"
+"Mod+Ctrl+Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+J" = "column-move-to-workspace-next"
+"Mod+Alt+Ctrl+Up" = "window-move-up"
+"Mod+Alt+Ctrl+K" = "window-move-up"
+"Mod+Alt+Ctrl+Down" = "window-move-down"
+"Mod+Alt+Ctrl+J" = "window-move-down"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+H" = "output-focus-left"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+L" = "output-focus-right"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+K" = "output-focus-up"
+"Mod+Shift+Down" = "output-focus-down"
+"Mod+Shift+J" = "output-focus-down"
+
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+
+# Workspaces.
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Ctrl+1" = "column-move-to-workspace 1"
+"Mod+Ctrl+2" = "column-move-to-workspace 2"
+"Mod+Ctrl+3" = "column-move-to-workspace 3"
+"Mod+Ctrl+4" = "column-move-to-workspace 4"
+"Mod+Ctrl+5" = "column-move-to-workspace 5"
+"Mod+Ctrl+6" = "column-move-to-workspace 6"
+"Mod+Ctrl+7" = "column-move-to-workspace 7"
+"Mod+Ctrl+8" = "column-move-to-workspace 8"
+"Mod+Ctrl+9" = "column-move-to-workspace 9"
+
+# Layout.
+"Mod+Ctrl+F" = "window-toggle-maximize"
+"Mod+C" = "column-center"
+# Umbriel has no center-visible-columns action; center the focused column.
+"Mod+Ctrl+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+"Mod+T" = "window-toggle-floating"
+"Mod+F" = "window-toggle-fullscreen"
+"Mod+W" = "column-toggle-tabbed"
+
+# Session and overview.
+"Ctrl+Alt+Delete" = "session-quit"
+"Mod+Shift+P" = "dpms-off"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
+# Wheel bindings with Niri's cooldown.
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"

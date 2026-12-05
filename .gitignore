@@ -43,6 +43,16 @@
 !superfile/
 !superfile/**
 !umbriel/
+!umbriel/config.toml
+!umbriel/appearance-rules.toml
+!umbriel/session.toml
+!umbriel/outputs.toml
+!umbriel/appearance.toml
+!umbriel/input.toml
+!umbriel/keybinds.toml
+!umbriel/layout.toml
+!umbriel/window-rules.toml
+!umbriel/animations.toml
 !umbriel/noctalia-default.toml
 !dialog/
 !dialog/**

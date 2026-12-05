@@ -1,0 +1,19 @@
+# Umbriel configuration entry point. Edit the included files for settings.
+# Files merge in order; later window/layer rules override earlier ones.
+[include]
+files = [
+  "session.toml",
+  "outputs.toml",
+  "appearance.toml",
+  "input.toml",
+  "keybinds.toml",
+  "layout.toml",
+  "appearance-rules.toml",
+  "window-rules.toml",
+  "animations.toml",
+]
+
+# Noctalia keeps its generated theme include last when applying a palette.
+# scripts/gamemode.sh writes/removes game-mode.toml dynamically.
+[include.optional]
+files = ["game-mode.toml", "noctalia.toml"]

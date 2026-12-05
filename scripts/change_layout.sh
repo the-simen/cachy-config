@@ -2,12 +2,23 @@
 
 set -uo pipefail
 
-FILE="$HOME/.config/niri/cfg/input.kdl"
+desktop=${XDG_CURRENT_DESKTOP:-}
+if [[ "${desktop,,}" == *umbriel* ]]; then
+    FILE="$HOME/.config/umbriel/input.toml"
+    COMPOSITOR=umbriel
+else
+    FILE="$HOME/.config/niri/cfg/input.kdl"
+    COMPOSITOR=niri
+fi
 
 A='grp:win_space_toggle'
 B='ctrl:swapcaps,grp:lctrl_toggle'
 
-current=$(grep -oP 'options "\K[^"]+' "$FILE")
+if [[ "$COMPOSITOR" == umbriel ]]; then
+    current=$(sed -n 's/^[[:space:]]*options[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$FILE" | head -n 1)
+else
+    current=$(grep -oP 'options "\K[^"]+' "$FILE")
+fi
 
 # --on / --off принудительно задают раскладку,
 # без аргументов скрипт переключает её (старое поведение).
@@ -37,7 +48,12 @@ done
 set_layout() {
     local new="$1"
     local label="$2"
-    sed -i "s/options \".*\"/options \"$new\"/" "$FILE"
+    if [[ "$COMPOSITOR" == umbriel ]]; then
+        sed -i "s/^[[:space:]]*options = \".*\"/options = \"$new\"/" "$FILE"
+        umbriel msg config-reload || return 1
+    else
+        sed -i "s/options \".*\"/options \"$new\"/" "$FILE"
+    fi
     notify-send -u low -t 1500 "Layout" "$label"
 }
 

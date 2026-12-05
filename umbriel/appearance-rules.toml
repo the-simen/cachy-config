@@ -1,0 +1,28 @@
+# Included before the optional game-mode.toml so its rules can override these.
+# Niri: cfg/rules.kdl -> global window background-effect and Noctalia layers.
+[[window_rule]]
+opacity = 0.95
+blur = true
+# Niri's xray=true uses the cached wallpaper rather than live windows.
+blur_optimized = true
+
+# Niri uses xray=false for Noctalia overlays. Umbriel's optimized blur
+# samples the wallpaper and makes applications show through the overlay.
+# Use live content behind the overlay rather than the cached wallpaper.
+[[layer_rule]]
+match.namespace = "^noctalia-"
+blur_optimized = false
+blur_ignore_alpha = 0.1
+
+# Noctalia does not request blur for every overlay itself, so enable it for
+# visible shell panels while avoiding the full-screen wallpaper/widget layers.
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-|notification|panel|attached-panel|osd|window-switcher|launcher|session)"
+blur = true
+
+# Noctalia keeps the full-width dock surface mapped while smart-auto-hidden.
+# Don't force blur outside the actual icons/background on that surface.
+[[layer_rule]]
+match.namespace = "^noctalia-dock$"
+blur = false
+blur_ignore_alpha = 0.6

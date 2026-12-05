@@ -1,0 +1,10 @@
+# Monitor-specific settings (niri/cfg/display.kdl).
+[output.DP-2]
+enabled = true
+mode = "1920x1080@239.760"
+vrr = "always"
+
+[output.DP-3]
+enabled = true
+mode = "1920x1080@144.002"
+vrr = "always"
