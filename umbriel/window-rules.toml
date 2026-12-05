@@ -19,8 +19,10 @@ default_floating_size_px = { height = 800 }
 # Tiling utilities and Google web apps: Umbriel cannot cap tiled height at
 # 800 px as Niri's max-height/default-window-height do.
 [[window_rule]]
-match.app_id = "^(luciole|Thunar|dolphin|nemo|heroic|localsend|org[.]manjaro[.]pamac[.]manager|com[.]shellyorg[.]shelly|chrome-(translate[.]google[.]com__|photos[.]google[.]com__|keep[.]google[.]com__)-Default)$"
-default_scrolling_extent = 0.6
+match.app_id = "^(dev[.]noctalia[.]luciole|heroic|localsend|org[.]manjaro[.]pamac[.]manager|com[.]shellyorg[.]shelly|chrome-(translate[.]google[.]com__|photos[.]google[.]com__|keep[.]google[.]com__)-Default)$"
+default_floating = true
+default_floating_size = { width = 0.62 }
+default_floating_size_px = { height = 800 }
 
 [[window_rule]]
 match.app_id = "^chrome-calendar[.]google[.]com__(calendar_u_0_r_tasks)?-Default$"
@@ -102,7 +104,7 @@ default_floating_size_px = { width = 800, height = 600 }
 
 # Per-application title bar overrides. Run `umbriel windows --json` for app IDs.
 [[window_rule]]
-match.app_id = [ "^kitty$", "^org[.]telegram[.]desktop$" ]
+match.app_id = [ "^kitty$", "^org[.]telegram[.]desktop$", "^com[.]shellyorg[.]shelly$" ]
 title_bar = "off"
 
 [[window_rule]]
