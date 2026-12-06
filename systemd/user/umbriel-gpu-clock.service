@@ -1,0 +1,15 @@
+[Unit]
+Description=Keep NVIDIA graphics clocks responsive in Umbriel
+BindsTo=umbriel.service
+PartOf=umbriel-session.target
+After=umbriel.service
+Before=umbriel-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/sudo -n /usr/bin/nvidia-smi -i 0 -lgc 600,3105
+ExecStop=/usr/bin/sudo -n /usr/bin/nvidia-smi -i 0 -rgc
+
+[Install]
+WantedBy=umbriel-session.target

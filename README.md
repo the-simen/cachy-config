@@ -130,6 +130,30 @@ rule in `niri/cfg/rules.kdl` + `hypr/hyprland/rules.lua`).
   and `center-visible-columns` have no exact Umbriel counterpart. Umbriel
   uses live (non-Xray) blur for Noctalia layers; a transparency threshold
   and a dock exception avoid a blurred strip when the dock is hidden.
+  On this machine (RTX 4060 Ti, two high-refresh outputs), NVIDIA can drop
+  the graphics clock to 210 MHz at idle, causing the first blurred Umbriel
+  animations to miss frames. The optional `systemd/user/umbriel-gpu-clock.service`
+  keeps a tested 600 MHz minimum only while Umbriel runs, without changing
+  the blur or VRR settings. It resets the clock when the session stops.
+  It requires a one-time, narrowly scoped sudoers rule; in an Umbriel session:
+
+  ```sh
+  sudo install -Dm440 ~/.config/systemd/sudoers.d/umbriel-gpu-clock /etc/sudoers.d/umbriel-gpu-clock
+  sudo visudo -c -f /etc/sudoers.d/umbriel-gpu-clock
+  systemctl --user daemon-reload
+  systemctl --user enable --now umbriel-gpu-clock.service
+  ```
+
+  Check with `nvidia-smi --query-gpu=clocks.current.graphics,power.draw --format=csv`.
+  To undo, stop the service before removing its sudoers rule:
+
+  ```sh
+  systemctl --user disable --now umbriel-gpu-clock.service
+  sudo rm /etc/sudoers.d/umbriel-gpu-clock
+  ```
+
+  The 600–3105 MHz range and GPU index 0 are specific to this machine;
+  recheck them when replacing the GPU.
 - `noctalia/` — Noctalia config (`config.toml`, `config.toml.full`),
   custom theming templates (`templates/`, `templates.toml`,
   `user-templates.toml`), including a custom Telegram theme

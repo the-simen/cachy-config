@@ -1,0 +1,2 @@
+# Only allow this user's Umbriel service to set/reset the tested GPU clock floor.
+thesimen ALL=(root) NOPASSWD: /usr/bin/nvidia-smi -i 0 -lgc 600\,3105, /usr/bin/nvidia-smi -i 0 -rgc
