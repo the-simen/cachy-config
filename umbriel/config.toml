@@ -16,4 +16,4 @@ files = [
 # Noctalia keeps its generated theme include last when applying a palette.
 # scripts/gamemode.sh writes/removes game-mode.toml dynamically.
 [include.optional]
-files = ["game-mode.toml", "noctalia.toml"]
+files = ["noctalia-shaders.toml", "game-mode.toml", "noctalia.toml"]

@@ -15,7 +15,7 @@ autostart = [
 ]
 xwayland = true
 show_cheatsheet = false
-focus_on_activate = true
+focus_on_activate = false
 honor_restored_maximize = false
 
 [environment]

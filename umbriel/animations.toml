@@ -5,13 +5,16 @@ duration_ms = 320
 curve = "0.22,1.0,0.36,1.0"
 
 [animation.windows_in]
-duration_ms = 320
-style = "fade"
+duration_ms = 300
+curve = "0.16,1.0,0.3,1.0"
+style = "popin"
+scale = 0.88
 
 [animation.windows_out]
-duration_ms = 150
-curve = "0.25,0.46,0.45,0.94"
-style = "fade"
+duration_ms = 220
+curve = "0.4,0.0,0.2,1.0"
+style = "popin"
+scale = 0.92
 
 [animation.windows_move]
 curve = "spring:0.93,560"

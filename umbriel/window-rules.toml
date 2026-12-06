@@ -104,7 +104,7 @@ default_floating_size_px = { width = 800, height = 600 }
 
 # Per-application title bar overrides. Run `umbriel windows --json` for app IDs.
 [[window_rule]]
-match.app_id = [ "^kitty$", "^org[.]telegram[.]desktop$", "^com[.]shellyorg[.]shelly$" ]
+match.app_id = [ "^kitty$", "^org[.]telegram[.]desktop$", "^com[.]shellyorg[.]shelly$", "^dev[.]noctalia[.]Noctalia$" ]
 title_bar = "off"
 
 [[window_rule]]
