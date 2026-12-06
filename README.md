@@ -120,7 +120,8 @@ rule in `niri/cfg/rules.kdl` + `hypr/hyprland/rules.lua`).
   `input.toml`.
   `scripts/change_layout.sh` and `scripts/gamemode.sh` detect the current
   compositor. Check edits with `umbriel config validate`; a running Umbriel
-  session reloads valid changes automatically.
+  session reloads valid changes automatically. `change_layout.sh` uses `wtype`
+  to clear Caps Lock when restoring swapcaps under Umbriel.
   Noctalia renders `umbriel/noctalia.toml` from the tracked
   `noctalia/templates/umbriel-niri-palette.toml` (its built-in Umbriel template
   is disabled to prevent competing writers). On a fresh clone, run

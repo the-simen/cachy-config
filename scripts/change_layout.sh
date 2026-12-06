@@ -51,6 +51,13 @@ set_layout() {
     if [[ "$COMPOSITOR" == umbriel ]]; then
         sed -i "s/^[[:space:]]*options = \".*\"/options = \"$new\"/" "$FILE"
         umbriel msg config-reload || return 1
+        if [[ "$new" == "$B" ]]; then
+            # Umbriel сохраняет Caps Lock при смене XKB-карты; зажатый Ctrl
+            # из хоткея может включить его заново при возврате swapcaps.
+            # Явное включение и выключение снимает блокировку независимо
+            # от прежнего состояния (простое -m не сбрасывает чужой lock).
+            wtype -M capslock -m capslock || return 1
+        fi
     else
         sed -i "s/options \".*\"/options \"$new\"/" "$FILE"
     fi
