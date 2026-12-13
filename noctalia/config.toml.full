@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [accessibility]
 ui_scale = 1.0
@@ -10,9 +10,9 @@ sound_theme = "ocean"
 sound_volume = 0.5
 
 [backdrop]
-blur_intensity = 0.69999998807907104
+blur_intensity = 0.699999988079071
 enabled = true
-tint_intensity = 0.39999997615814209
+tint_intensity = 0.3999999761581421
 
 [bar]
 order = [ "top", "default" ]
@@ -28,7 +28,7 @@ order = [ "top", "default" ]
     capsule_group = []
     capsule_opacity = 1.0
     capsule_padding = 6.0
-    capsule_thickness = 0.75999999046325684
+    capsule_thickness = 0.7599999904632568
     center = [ "clock" ]
     compositor_blur = true
     concave_edge_corners = true
@@ -75,7 +75,7 @@ order = [ "top", "default" ]
 
     [bar.top]
     auto_hide = false
-    background_opacity = 0.89999997988343239
+    background_opacity = 0.8999999798834324
     border = "outline_variant"
     border_width = 0.0
     capsule = false
@@ -84,7 +84,7 @@ order = [ "top", "default" ]
     capsule_fill = "surface_container"
     capsule_opacity = 1.0
     capsule_padding = 6.0
-    capsule_thickness = 0.80000001192092896
+    capsule_thickness = 0.800000011920929
     center = [ "group:g4", "group:g7", "group:g6" ]
     compositor_blur = true
     concave_edge_corners = true
@@ -127,7 +127,7 @@ order = [ "top", "default" ]
         foreground = "on_secondary"
         id = "g3"
         members = [ "network", "bluetooth", "volume", "battery" ]
-        opacity = 0.69999998807907104
+        opacity = 0.699999988079071
         padding = 8.0
 
         [[bar.top.capsule_group]]
@@ -138,7 +138,7 @@ order = [ "top", "default" ]
         enabled = true
         fill = "error"
         id = "g1"
-        members = [ "sysmon", "temp", "ram" ]
+        members = [ "cpu", "temp", "ram", "sysmon" ]
         opacity = 0.25
         padding = 8.0
 
@@ -151,8 +151,8 @@ order = [ "top", "default" ]
         fill = "secondary"
         foreground = "on_secondary"
         id = "g5"
-        members = [ "cat", "keybinds", "ocr", "widget_4", "toggle_onlyoffice_vim", "config_manager" ]
-        opacity = 0.69999998807907104
+        members = [ "cat", "bar_2", "ocr", "widget_4", "toggle_onlyoffice_vim", "config_manager" ]
+        opacity = 0.699999988079071
         padding = 8.0
 
         [[bar.top.capsule_group]]
@@ -202,7 +202,6 @@ sync_all_monitors = false
 
 [calendar]
 enabled = true
-event_date_format = "%A %e %B"
 event_time_format = "%H:%M"
 refresh_minutes = 15
 
@@ -230,10 +229,9 @@ show_session_button = false
 show_shortcut_labels = true
 sidebar = "compact"
 sidebar_section = "compact"
-width = 800
+width = 810
 
     [control_center.calendar]
-    show_events_card = true
     show_week_numbers = true
 
     [[control_center.shortcuts]]
@@ -246,7 +244,7 @@ width = 800
     type = "notification"
 
     [[control_center.shortcuts]]
-    type = "imjustdoingmypart/niri-animations:toggle"
+    type = "barrulus/umbriel-shaders:open"
 
 [desktop_widgets]
 enabled = true
@@ -279,7 +277,7 @@ widget_order = [
         [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
         background = true
         background_color = "surface"
-        background_opacity = 0.59999999999999998
+        background_opacity = 0.6
         background_padding = 0
         background_radius = 18
         center_text = false
@@ -302,7 +300,7 @@ widget_order = [
     type = "weather"
 
         [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
-        background_opacity = 0.59999999999999998
+        background_opacity = 0.6
         background_padding = 18
         background_radius = 18
         show_forecast = true
@@ -361,7 +359,7 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
         background = true
-        background_opacity = 0.58999999999999997
+        background_opacity = 0.59
         background_padding = 5
         background_radius = 18
         show_events = false
@@ -370,15 +368,16 @@ widget_order = [
 [dock]
 active_opacity = 1.0
 active_scale = 1.2000000476837158
-auto_hide = false
+auto_hide_reveal_delay_ms = 0
 border = "outline_variant"
 border_width = 1.0
 concave_edge_corners = false
 cross_axis_padding = 4
 enabled = true
+icon_shadow = true
 icon_size = 42
-inactive_opacity = 0.89999997615814209
-inactive_scale = 0.94999998807907104
+inactive_opacity = 0.8999999761581421
+inactive_scale = 0.949999988079071
 item_spacing = 6
 launcher_custom_image = "/usr/share/icons/cachyos.svg"
 launcher_custom_image_colorize = true
@@ -386,12 +385,12 @@ launcher_icon = "grid-dots"
 launcher_position = "start"
 layer = "top"
 magnification = true
-magnification_scale = 1.6000000238418579
+magnification_scale = 1.600000023841858
 main_axis_padding = 8
 margin_edge = 8
 margin_ends = 0
 pinned = [
-    "org.gnome.Nautilus",
+    "dev.noctalia.luciole",
     "com.shellyorg.shelly",
     "karing",
     "com.github.wwmm.easyeffects",
@@ -403,8 +402,7 @@ pinned = [
     "org.telegram.desktop",
     "discord",
     "vesktop",
-    "youtube",
-    "chromium",
+    "helium",
     "zen"
 ]
 position = "bottom"
@@ -557,10 +555,10 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
         background_color = "surface_container"
-        background_opacity = 0.80000000000000004
+        background_opacity = 0.8
         background_radius = 14.0
         center_password_text = true
-        input_opacity = 0.050000000000000003
+        input_opacity = 0.05
         input_radius = 32.0
         layout = "regular"
         show_caps_lock = true
@@ -586,7 +584,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
         background_color = "surface_container"
-        background_opacity = 0.80000000000000004
+        background_opacity = 0.8
         background_radius = 32.0
         center_password_text = false
         input_opacity = 0.0
@@ -632,15 +630,15 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
         background = false
         background_radius = 12
-        bar_width = 0.40000000000000002
-        bloom_intensity = 0.65000000000000002
+        bar_width = 0.4
+        bloom_intensity = 0.65
         fade_when_idle = false
         inner_diameter = 0.0
         primary_color = "secondary"
         ring_opacity = 0.0
         rotation_speed = 1.0
         secondary_color = "tertiary"
-        sensitivity = 1.1000000000000001
+        sensitivity = 1.1
         visualization_mode = "wave"
         wave_thickness = 0.5
 
@@ -658,7 +656,7 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
         background = true
         background_color = "tertiary"
-        background_opacity = 0.14999999999999999
+        background_opacity = 0.15
         background_padding = 26
         background_radius = 12
         layout = "vertical"
@@ -695,7 +693,7 @@ widget_order = [
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
-        background_opacity = 0.84999999999999998
+        background_opacity = 0.85
         background_radius = 32
         shadow = true
         title = ""
@@ -708,7 +706,7 @@ widget_order = [
     output = "DP-2"
     placement_height = 1080.0
     placement_width = 1920.0
-    rotation = -0.080902576446533203
+    rotation = -0.0809025764465332
     type = "label"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
@@ -731,7 +729,7 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
         background = true
         background_color = "primary"
-        background_opacity = 0.050000000000000003
+        background_opacity = 0.05
         background_padding = 4
         color = "primary"
         display = "graph"
@@ -752,7 +750,7 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000009.settings]
         background_color = "secondary"
-        background_opacity = 0.050000000000000003
+        background_opacity = 0.05
         show_forecast = true
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000000b]
@@ -789,7 +787,7 @@ widget_order = [
         [lockscreen_widgets.widget.lockscreen-widget-000000000000000c.settings]
         background = false
         background_color = "surface_container"
-        background_opacity = 0.69000000000000006
+        background_opacity = 0.6900000000000001
         background_padding = 0
         background_radius = 32
         device = "output"
@@ -964,6 +962,9 @@ disable_wallpaper = false
 hook_on_enter = "$HOME/.config/scripts/gamemode.sh --on"
 hook_on_exit = "$HOME/.config/scripts/gamemode.sh --off"
 
+[plugin_settings."fel/ocr"]
+languages = "eng+rus"
+
 [plugin_settings."h465855hgg/lyrics"]
 lyrics_source = "lrclib"
 selector_placement = "floating"
@@ -980,7 +981,7 @@ bounce_height = 40
 bounce_l_position = "bottom_right"
 bounce_position = "bottom_right"
 icon_size = 32
-springiness = 0.80000000000000004
+springiness = 0.8
 squash = 150
 
 [plugin_settings."noctalia/mpvpaper"]
@@ -1006,6 +1007,9 @@ hyprpicker-lowercase = true
 panel_open_near_click = true
 panel_position = "auto"
 
+[plugin_settings."soul/umbriel-keybinds"]
+config_path = "~/.config/umbriel/keybinds.toml"
+
 [plugin_settings."vn1k/cursor"]
 manager_open_near_click = true
 manager_placement = "floating"
@@ -1028,8 +1032,9 @@ enabled = [
     "oldirtty/color_picker",
     "fel/ocr",
     "noctalia/screen_recorder",
-    "imjustdoingmypart/niri-animations",
-    "detluck/performance-plus"
+    "detluck/performance-plus",
+    "soul/umbriel-keybinds",
+    "barrulus/umbriel-shaders"
 ]
 
     [[plugins.source]]
@@ -1054,7 +1059,7 @@ clipboard_enabled = true
 clipboard_history_max_entries = 100
 clipboard_image_action_command = ""
 clipboard_keep_from_closed_apps = true
-corner_radius_scale = 2.0
+corner_radius_scale = 1.600000023841858
 date_format = "%A, %x"
 disable_mipmaps = false
 external_ip_enabled = true
@@ -1067,6 +1072,7 @@ niri_overview_type_to_launch_enabled = false
 offline_mode = false
 password_style = "random"
 polkit_agent = true
+polkit_colorize_icons = true
 popup_shadows = true
 readline_shortcuts = false
 screen_time_enabled = true
@@ -1078,13 +1084,12 @@ shared_gl_context = true
 show_location = true
 telemetry_enabled = true
 time_format = "{:%H:%M}"
-umbriel_overview_type_to_launch_enabled = false
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 
     [shell.animation]
     speed = 1.0
-
-    [shell.greeter_sync]
-    auto_sync = false
 
     [shell.keyboard_layout]
 
@@ -1112,7 +1117,8 @@ umbriel_overview_type_to_launch_enabled = false
         "com.heroicgameslauncher.hgl",
         "com.obsproject.Studio",
         "config-manager",
-        "com.zapret.gui"
+        "com.zapret.gui",
+        "ai.storyteller.photocraft"
     ]
     provider_prefix = "/"
     show_app_actions = true
@@ -1243,7 +1249,7 @@ umbriel_overview_type_to_launch_enabled = false
         variant = "destructive"
 
     [shell.shadow]
-    alpha = 0.55000001192092896
+    alpha = 0.550000011920929
     direction = "center"
 
     [shell.window_switcher]
@@ -1298,7 +1304,7 @@ swap_pct_critical_threshold = 80.0
 
 [theme]
 builtin = "Rosé Pine"
-community_palette = "Gruvbox Material"
+community_palette = "Catppuccin Macchiato Pink"
 custom_palette = ""
 mode = "dark"
 pure_black_dark = false
@@ -1307,7 +1313,7 @@ wallpaper_scheme = "soft"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
-    community_ids = [ "prismlauncher" ]
+    community_ids = [ "prismlauncher", "papirus-icons" ]
     enable_builtin_templates = true
     enable_community_templates = true
 
@@ -1333,18 +1339,6 @@ wallpaper_scheme = "soft"
         output_path_dynamic = ""
         post_action = ""
         post_hook = ""
-        pre_hook = ""
-
-        [theme.templates.user.umbriel_palette]
-        compare_to = ""
-        enabled = true
-        hook_async = true
-        index = 0
-        input_path = "$XDG_CONFIG_HOME/noctalia/templates/umbriel-niri-palette.toml"
-        output_path = [ "$XDG_CONFIG_HOME/umbriel/noctalia.toml" ]
-        output_path_dynamic = ""
-        post_action = ""
-        post_hook = "bash /usr/share/noctalia/assets/templates/umbriel/apply.sh"
         pre_hook = ""
 
         [theme.templates.user.superfile_palette]
@@ -1424,16 +1418,16 @@ transition_on_startup = true
     recursive = false
 
     [wallpaper.default]
-    path = "/home/thesimen/Pictures/Wallpapers/Gruvbox/camera-ol.jpg"
+    path = "/home/thesimen/Pictures/Wallpapers/Catppuccin/rain_world.png"
 
     [wallpaper.last]
-    path = "/home/thesimen/Pictures/Wallpapers/Gruvbox/camera-ol.jpg"
+    path = "/home/thesimen/Pictures/Wallpapers/Catppuccin/rain_world.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/thesimen/Pictures/Wallpapers/Gruvbox/camera-ol.jpg"
+    path = "/home/thesimen/Pictures/Wallpapers/Catppuccin/rain_world.png"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/thesimen/Pictures/Wallpapers/Gruvbox/camera-ol.jpg"
+    path = "/home/thesimen/Pictures/Wallpapers/Catppuccin/rain_world.png"
 
     [[wallpaper.favorite]]
     community_palette = "Gruvbox Material"
@@ -1481,12 +1475,6 @@ transition_on_startup = true
     community_palette = "Catppuccin Macchiato Pink"
     palette_source = "community"
     path = "/home/thesimen/Pictures/Wallpapers/Catppuccin/sh2-p.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    community_palette = "Catppuccin Macchiato Pink"
-    palette_source = "community"
-    path = "/home/thesimen/Pictures/Wallpapers/Catppuccin/irlinazuma.jpg"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
@@ -1615,6 +1603,12 @@ transition_on_startup = true
     path = "/home/thesimen/Pictures/Wallpapers/Gruvbox/camera-ol.jpg"
     theme_mode = "dark"
 
+    [[wallpaper.favorite]]
+    community_palette = "Catppuccin Macchiato Pink"
+    palette_source = "community"
+    path = "/home/thesimen/Pictures/Wallpapers/Catppuccin/rain_world.png"
+    theme_mode = "dark"
+
 [weather]
 effects = true
 enabled = true
@@ -1642,6 +1636,10 @@ width = 59
 show_idle_on_horizontal = false
 type = "noctalia/timer:bar"
 
+[widget.bar_2]
+font_scale = 0.98
+type = "soul/umbriel-keybinds:bar"
+
 [widget.caffeine]
 capsule_padding = 8
 capsule_radius = "auto"
@@ -1650,12 +1648,12 @@ type = "caffeine"
 [widget.cat]
 capsule = true
 capsule_fill = "on_surface"
-capsule_opacity = 0.23000000000000001
+capsule_opacity = 0.23
 input_devices = [
     "/dev/input/by-id/usb-Hangsheng_Akko_2.4G_VIA_KB_23-if02-event-kbd",
     "/dev/input/by-id/usb-Hangsheng_Akko_2.4G_VIA_KB_23-event-if03"
 ]
-scale = 1.6000000000000001
+scale = 1.6
 type = "noctalia/bongocat:cat"
 
 [widget.clock]
@@ -1677,6 +1675,7 @@ anchor = true
 type = "control-center"
 
 [widget.cpu]
+show_value = false
 stat = "cpu_usage"
 type = "sysmon"
 
@@ -1690,10 +1689,6 @@ type = "detluck/performance-plus:indicator"
 [widget.input_volume]
 device = "input"
 type = "volume"
-
-[widget.keybinds]
-capsule = true
-type = "kenn/keybind-cheatsheet:keybinds"
 
 [widget.keyboard_layout]
 font_weight = 400
@@ -1720,7 +1715,7 @@ artist_first = true
 capsule = true
 capsule_border_width = 0.5
 capsule_fill = "primary"
-capsule_opacity = 0.14999999999999999
+capsule_opacity = 0.15
 capsule_radius = "auto"
 color = "primary"
 hide_when_no_media = true
@@ -1758,6 +1753,8 @@ interactive = false
 type = "privacy"
 
 [widget.ram]
+color = "secondary"
+font_scale = 1.04
 show_value = false
 stat = "ram_used"
 type = "sysmon"
@@ -1770,7 +1767,7 @@ capsule = true
 capsule_border_width = 0.5
 capsule_fill = "error"
 capsule_foreground = "error"
-capsule_opacity = 0.10000000000000001
+capsule_opacity = 0.1
 icon_color = "error"
 type = "session"
 
@@ -1789,7 +1786,9 @@ show_count = false
 type = "aristides/udiskie:status"
 
 [widget.sysmon]
+color = "tertiary"
 show_value = false
+stat = "gpu_vram_used"
 type = "sysmon"
 
 [widget.taskbar]
@@ -1799,7 +1798,7 @@ focused_output_only = true
 group_by_workspace = true
 group_single_icon_per_app = true
 hide_empty_workspaces = true
-inactive_opacity = 0.78000000000000003
+inactive_opacity = 0.78
 type = "taskbar"
 
 [widget.temp]
