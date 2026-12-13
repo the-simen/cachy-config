@@ -2,7 +2,7 @@
 [output.DP-2]
 enabled = true
 mode = "1920x1080@239.760"
-vrr = "always"
+vrr = "disabled"
 
 [output.DP-3]
 enabled = true

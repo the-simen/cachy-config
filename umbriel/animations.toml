@@ -16,6 +16,10 @@ curve = "0.4,0.0,0.2,1.0"
 style = "popin"
 scale = 0.92
 
+[animation.windows_minimize]
+duration_ms = 200
+curve = "0.4,0.0,0.2,1.0"
+
 [animation.windows_move]
 curve = "spring:0.93,560"
 

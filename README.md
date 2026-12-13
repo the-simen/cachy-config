@@ -130,12 +130,18 @@ rule in `niri/cfg/rules.kdl` + `hypr/hyprland/rules.lua`).
   and `center-visible-columns` have no exact Umbriel counterpart. Umbriel
   uses live (non-Xray) blur for Noctalia layers; a transparency threshold
   and a dock exception avoid a blurred strip when the dock is hidden.
-  On this machine (RTX 4060 Ti, two high-refresh outputs), NVIDIA can drop
-  the graphics clock to 210 MHz at idle, causing the first blurred Umbriel
-  animations to miss frames. The optional `systemd/user/umbriel-gpu-clock.service`
-  keeps a tested 600 MHz minimum only while Umbriel runs, without changing
-  the blur or VRR settings. It resets the clock when the session stops.
-  It requires a one-time, narrowly scoped sudoers rule; in an Umbriel session:
+  On this machine (RTX 4060 Ti, two high-refresh outputs), NVIDIA can lower
+  the graphics clock to 210 MHz and, with VRR off on DP-2, the memory clock to
+  810 MHz at idle. The first blurred Umbriel animations then miss frames.
+  VRR `always` on DP-2 keeps the memory clock high but causes brightness
+  flicker. The optional `systemd/user/umbriel-gpu-clock.service` instead keeps
+  the tested 600 MHz graphics and 5001 MHz memory minimums while Umbriel runs,
+  without disabling blur or changing VRR. It resets both clocks when the
+  session stops (including a failed service start); systems without an NVIDIA
+  device skip the service. In our idle measurements, the memory floor raised
+  GPU power from roughly 16 to 21 W; power at the wall and with monitors off
+  may differ. The service needs a narrowly scoped sudoers rule; install it
+  before starting or restarting the service, in an Umbriel session:
 
   ```sh
   sudo install -Dm440 ~/.config/systemd/sudoers.d/umbriel-gpu-clock /etc/sudoers.d/umbriel-gpu-clock
@@ -144,7 +150,7 @@ rule in `niri/cfg/rules.kdl` + `hypr/hyprland/rules.lua`).
   systemctl --user enable --now umbriel-gpu-clock.service
   ```
 
-  Check with `nvidia-smi --query-gpu=clocks.current.graphics,power.draw --format=csv`.
+  Check with `nvidia-smi --query-gpu=clocks.current.graphics,clocks.current.memory,power.draw --format=csv`.
   To undo, stop the service before removing its sudoers rule:
 
   ```sh
@@ -152,7 +158,7 @@ rule in `niri/cfg/rules.kdl` + `hypr/hyprland/rules.lua`).
   sudo rm /etc/sudoers.d/umbriel-gpu-clock
   ```
 
-  The 600–3105 MHz range and GPU index 0 are specific to this machine;
+  The 600–3105/5001–9001 MHz ranges and GPU index 0 are specific to this machine;
   recheck them when replacing the GPU.
 - `noctalia/` — Noctalia config (`config.toml`, `config.toml.full`),
   custom theming templates (`templates/`, `templates.toml`,
