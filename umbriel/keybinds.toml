@@ -123,7 +123,7 @@
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 # Window Spread: the four-finger swipe-down view.
-"Mod+Shift+Tab" = { action = "overview-toggle spread", repeat = false }
+"Alt+Tab" = { action = "overview-toggle spread", repeat = false }
 
 # Wheel bindings with Niri's cooldown.
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }

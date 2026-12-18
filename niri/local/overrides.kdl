@@ -1,0 +1,25 @@
+window-rule {
+  opacity 1.0
+  background-effect {
+      blur false
+  } 
+}
+
+layout {
+   preset-column-widths {
+       proportion 0.5
+       proportion 0.66667
+       proportion 0.86667
+       proportion 1.0
+   }
+
+}
+
+binds {
+  Mod+B     hotkey-overlay-title="Open Browser: Chromium" { spawn "chromium"; } 
+}
+
+output "HDMI-A-1" {
+    mode "2560x1440@74.968"
+    variable-refresh-rate
+}
