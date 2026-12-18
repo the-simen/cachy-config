@@ -122,6 +122,8 @@ rule in `niri/cfg/rules.kdl` + `hypr/hyprland/rules.lua`).
   compositor. Check edits with `umbriel config validate`; a running Umbriel
   session reloads valid changes automatically. `change_layout.sh` uses `wtype`
   to clear Caps Lock when restoring swapcaps under Umbriel.
+  `Super+O` / `Super+Tab` toggle the workspace overview; `Super+Shift+Tab`
+  toggles Window Spread (the four-finger swipe-down window view).
   Noctalia renders `umbriel/noctalia.toml` from the tracked
   `noctalia/templates/umbriel-niri-palette.toml` (its built-in Umbriel template
   is disabled to prevent competing writers). On a fresh clone, run
