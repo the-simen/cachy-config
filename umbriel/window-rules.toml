@@ -47,6 +47,15 @@ default_floating_size_px = { width = 705, height = 620 }
 match.title = "^TMUX$"
 default_scrolling_extent = 1.0
 
+# ArtCraft store stays at half width; its apps use their own app IDs.
+[[window_rule]]
+match.app_id = "^ai[.]storyteller[.]artcraft-launcher$"
+default_scrolling_extent = 0.5
+
+[[window_rule]]
+match.app_id = "^ai[.]storyteller[.](deckcraft|photocraft|wordcraft)$"
+default_scrolling_extent = 1.0
+
 [[window_rule]]
 match.app_id = "^steam$"
 match.title = "^notificationtoasts_[0-9]+_desktop$"
