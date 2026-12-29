@@ -74,7 +74,7 @@ match.app_id = "^AmneziaVPN$"
 default_floating = true
 
 [[window_rule]]
-match.app_id = "^karing$"
+match.app_id = "^(Karing|karing)$"
 default_floating = true
 default_floating_size_px = { width = 740, height = 700 }
 
