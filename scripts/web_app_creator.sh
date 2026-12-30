@@ -112,7 +112,7 @@ NAME=$(input "App name")
 URL=$(input "URL")
 ICON_INPUT=$(input "Icon (name or URL)")
 
-BROWSER=$(choose "Browser" chromium brave zen firefox)
+BROWSER=$(choose "Browser" chromium brave helium zen firefox)
 
 FILE_NAME=$(echo "$NAME" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
 
@@ -153,6 +153,9 @@ case "$BROWSER" in
     ;;
   brave)
     EXEC="brave --app=$URL"
+    ;;
+  helium)
+    EXEC="helium-browser --app=$URL"
     ;;
   zen)
     EXEC="zen --new-window $URL"
