@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Apple Music
+Exec=helium-browser --app=https://music.apple.com/ru/home
+StartupWMClass=chrome-music.apple.com__ru_home-Default
+Icon=/home/thesimen/.local/share/icons/webapps/apple-music.png
+Type=Application
+Categories=Network;
+StartupNotify=true

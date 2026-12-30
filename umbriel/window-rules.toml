@@ -5,7 +5,7 @@ match.app_id = "^(zen|firefox|brave|chromium|helium|TuxGuitar|libreoffice-(write
 default_maximize = true
 
 [[window_rule]]
-match.app_id = "^(spotify|Happ|nwg-look|dev[.]noctalia[.]Noctalia)$"
+match.app_id = "^(spotify|chrome-music[.]apple[.]com__ru_home-Default|Happ|nwg-look|dev[.]noctalia[.]Noctalia)$"
 default_floating = true
 default_floating_size = { width = 0.6 }
 default_floating_size_px = { height = 800 }

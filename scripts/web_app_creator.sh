@@ -155,7 +155,15 @@ case "$BROWSER" in
     EXEC="brave --app=$URL"
     ;;
   helium)
-    EXEC="helium-browser --app=$URL"
+    EXEC="helium-browser --app=\"$URL\""
+    # Chromium-based Helium uses the URL to form its Wayland app ID.
+    # Match the desktop file ID to it so docks find this app's icon.
+    if [[ "$URL" =~ ^https?://([^/?#]+)(/[^?#]*)? ]]; then
+      HOST="${BASH_REMATCH[1],,}"
+      URL_PATH="${BASH_REMATCH[2]:-/}"
+      APP_ID="chrome-${HOST}_${URL_PATH//\//_}-Default"
+      FILE_NAME="$APP_ID"
+    fi
     ;;
   zen)
     EXEC="zen --new-window $URL"
@@ -181,6 +189,9 @@ Type=Application
 Categories=Network;
 StartupNotify=true
 EOF
+if [[ -n "${APP_ID:-}" ]]; then
+  printf 'StartupWMClass=%s\n' "$APP_ID" >> "$DESKTOP_FILE"
+fi
 
 # ---------------- DONE ----------------
 
