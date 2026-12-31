@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Google Keep
+Exec=helium-browser --app=https://keep.google.com/
+StartupWMClass=chrome-keep.google.com__-Default
+Icon=/home/thesimen/.local/share/icons/webapps/google-keep.png
+Type=Application
+Categories=Network;
+StartupNotify=true

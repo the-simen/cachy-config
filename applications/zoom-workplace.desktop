@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Zoom Workplace
+Exec=helium-browser --app=https://app.zoom.us/wc/home
+StartupWMClass=chrome-app.zoom.us__wc_home-Default
+Icon=/home/thesimen/.local/share/icons/webapps/zoom-workplace.png
+Type=Application
+Categories=Network;
+StartupNotify=true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Google Chat
+Exec=helium-browser --app=https://chat.google.com/app/home
+StartupWMClass=chrome-chat.google.com__app_home-Default
+Icon=/home/thesimen/.local/share/icons/webapps/google-chat.png
+Type=Application
+Categories=Network;
+StartupNotify=true

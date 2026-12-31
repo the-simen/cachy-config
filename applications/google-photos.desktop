@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Google Photos
+Exec=helium-browser --app=https://photos.google.com/
+StartupWMClass=chrome-photos.google.com__-Default
+Icon=/home/thesimen/.local/share/icons/webapps/google-photos.png
+Type=Application
+Categories=Network;
+StartupNotify=true

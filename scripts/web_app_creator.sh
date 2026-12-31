@@ -112,7 +112,7 @@ NAME=$(input "App name")
 URL=$(input "URL")
 ICON_INPUT=$(input "Icon (name or URL)")
 
-BROWSER=$(choose "Browser" chromium brave helium zen firefox)
+BROWSER=$(choose "Browser" helium chromium brave zen firefox)
 
 FILE_NAME=$(echo "$NAME" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
 
@@ -156,14 +156,6 @@ case "$BROWSER" in
     ;;
   helium)
     EXEC="helium-browser --app=\"$URL\""
-    # Chromium-based Helium uses the URL to form its Wayland app ID.
-    # Match the desktop file ID to it so docks find this app's icon.
-    if [[ "$URL" =~ ^https?://([^/?#]+)(/[^?#]*)? ]]; then
-      HOST="${BASH_REMATCH[1],,}"
-      URL_PATH="${BASH_REMATCH[2]:-/}"
-      APP_ID="chrome-${HOST}_${URL_PATH//\//_}-Default"
-      FILE_NAME="$APP_ID"
-    fi
     ;;
   zen)
     EXEC="zen --new-window $URL"
@@ -172,9 +164,21 @@ case "$BROWSER" in
     EXEC="firefox --new-window $URL"
     ;;
   *)
-    EXEC="chromium --app=$URL"
+    EXEC="helium-browser --app=\"$URL\""
     ;;
 esac
+
+# Chromium-based browsers derive their Wayland app ID from the app URL.
+if [[ "$BROWSER" == helium || "$BROWSER" == chromium || "$BROWSER" == brave ]]; then
+  if [[ "$URL" =~ ^https?://([^/?#]+)(/[^?#]*)? ]]; then
+    HOST="${BASH_REMATCH[1],,}"
+    URL_PATH="${BASH_REMATCH[2]:-/}"
+    APP_ID="chrome-${HOST}_${URL_PATH//\//_}-Default"
+    if [[ "$BROWSER" == helium ]]; then
+      FILE_NAME="$APP_ID"
+    fi
+  fi
+fi
 
 # ---------------- CREATE DESKTOP FILE ----------------
 

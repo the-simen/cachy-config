@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Google Tasks
+Exec=helium-browser --app=https://calendar.google.com/calendar/u/0/r/tasks
+StartupWMClass=chrome-calendar.google.com__calendar_u_0_r_tasks-Default
+Icon=/home/thesimen/.local/share/icons/webapps/google-tasks.png
+Type=Application
+Categories=Network;
+StartupNotify=true

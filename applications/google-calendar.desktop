@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Google Calendar
+Exec=helium-browser --app=https://calendar.google.com/
+StartupWMClass=chrome-calendar.google.com__-Default
+Icon=/home/thesimen/.local/share/icons/webapps/google-calendar.png
+Type=Application
+Categories=Network;
+StartupNotify=true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Google Translate
+Exec=helium-browser --app=https://translate.google.com/
+StartupWMClass=chrome-translate.google.com__-Default
+Icon=/home/thesimen/.local/share/icons/webapps/google-translate.png
+Type=Application
+Categories=Network;
+StartupNotify=true

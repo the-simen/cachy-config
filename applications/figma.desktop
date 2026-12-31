@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Figma
+Exec=helium-browser --app=https://www.figma.com
+StartupWMClass=chrome-www.figma.com__-Default
+Icon=/home/thesimen/.local/share/icons/webapps/figma.png
+Type=Application
+Categories=Network;
+StartupNotify=true

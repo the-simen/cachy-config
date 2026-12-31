@@ -11,7 +11,7 @@ default_floating_size = { width = 0.6 }
 default_floating_size_px = { height = 800 }
 
 [[window_rule]]
-match.title = "^(Open|btop)$"
+match.title = "^(Open|btop|Bitwarden)$"
 default_floating = true
 default_floating_size = { width = 0.6 }
 default_floating_size_px = { height = 800 }
@@ -21,7 +21,7 @@ default_floating_size_px = { height = 800 }
 [[window_rule]]
 match.app_id = "^(dev[.]noctalia[.]luciole|heroic|org.localsend.localsend_app|org[.]manjaro[.]pamac[.]manager|cachyos-pi|com[.]shellyorg[.]shelly|chrome-(translate[.]google[.]com__|photos[.]google[.]com__|keep[.]google[.]com__)-Default)$"
 default_floating = true
-default_floating_size = { width = 0.62 }
+default_floating_size = { width = 0.6 }
 default_floating_size_px = { height = 800 }
 
 [[window_rule]]
